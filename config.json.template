@@ -1,0 +1,47 @@
+{
+  "_instructions": [
+    "This is a template configuration file for Quari RFID Autopair.",
+    "Copy this file to 'config.json' and update with your settings.",
+    "See documentation for detailed configuration options."
+  ],
+  "unit": {
+    "name": "Quari 1",
+    "number": "1"
+  },
+  "rfid_reader": {
+    "ip": "192.168.1.133",
+    "port": 2022,
+    "retry_delay": 60,
+    "buffer_size": 1024
+  },
+  "google_sheets": {
+    "spreadsheet_id": "YOUR_SPREADSHEET_ID_HERE",
+    "data_sheet": "Sheet1",
+    "sku_sheet": "SKUs",
+    "credentials_file": "credentials.json"
+  },
+  "timeouts": {
+    "checkout_seconds": 60,
+    "sku_refresh_seconds": 300,
+    "timeout_check_seconds": 10,
+    "status_update_seconds": 1
+  },
+  "storage": {
+    "data_directory": "auto",
+    "cache_file": "offline_cache.csv",
+    "sku_cache_file": "sku_cache.json",
+    "tag_memory_file": "tag_memory.json",
+    "data_file": "data_all.csv",
+    "log_file": "quari_autopair.log"
+  },
+  "camera": {
+    "enabled": false,
+    "script_path": ""
+  },
+  "gui": {
+    "window_title": "Quari RFID Autopair",
+    "update_interval_ms": 1000,
+    "max_display_items": 20,
+    "fullscreen": false
+  }
+}

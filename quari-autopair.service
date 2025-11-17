@@ -1,0 +1,21 @@
+[Unit]
+Description=Quari RFID Autopair System
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/quari
+Environment="DISPLAY=:0"
+Environment="XAUTHORITY=/home/pi/.Xauthority"
+ExecStart=/home/pi/quari/venv/bin/python /home/pi/quari/main_pi.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Optional: Prevent service from being killed when low on memory
+OOMScoreAdjust=-100
+
+[Install]
+WantedBy=multi-user.target

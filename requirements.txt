@@ -1,2 +1,20 @@
-streamlit
-pandas
+# Core dependencies for Quari RFID Autopair
+
+# Google Sheets integration
+gspread>=5.12.0
+google-auth>=2.25.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+
+# Data handling
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Networking (for RFID reader)
+# Standard library socket is used - no external dependencies
+
+# GUI - Raspberry Pi (Tkinter is included with Python)
+# No additional dependencies for tkinter
+
+# Logging and utilities
+# Standard library only

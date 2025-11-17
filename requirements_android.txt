@@ -1,0 +1,19 @@
+# Android-specific dependencies for Quari RFID Autopair
+# Includes all core dependencies plus Kivy
+
+# Core dependencies
+gspread>=5.12.0
+google-auth>=2.25.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Kivy for Android GUI
+kivy>=2.3.0
+kivymd>=1.1.1
+
+# Android-specific
+pyjnius>=1.6.0
+plyer>=2.1.0
+android>=1.0

@@ -1,0 +1,15 @@
+[Unit]
+Description=Jarvis AI Assistant
+After=network.target
+
+[Service]
+Type=simple
+User=youruser
+WorkingDirectory=/path/to/RFID_Dashboard
+Environment="PATH=/path/to/venv/bin"
+ExecStart=/path/to/venv/bin/python backend/main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

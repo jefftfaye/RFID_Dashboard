@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFID Dashboard - Upload Data</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .nav a {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .nav a:hover {
+            background: #5568d3;
+        }
+
+        .nav a.active {
+            background: #764ba2;
+        }
+
+        .upload-section {
+            margin-bottom: 30px;
+        }
+
+        .upload-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .upload-area {
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .upload-area:hover {
+            border-color: #764ba2;
+            background: #f0f0ff;
+        }
+
+        .upload-area.dragover {
+            border-color: #764ba2;
+            background: #e8e8ff;
+        }
+
+        .upload-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            color: #666;
+            margin: 10px 0;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .selected-file {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e8e8ff;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .selected-file.show {
+            display: block;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .api-section {
+            margin-top: 30px;
+        }
+
+        .api-section h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .format-info {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .format-info h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .format-info ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .format-info ul li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📡 RFID Dashboard</h1>
+            <p>Upload and manage RFID data from anywhere</p>
+        </div>
+
+        <div class="nav">
+            <a href="/" class="active">Upload Data</a>
+            <a href="/dashboard">View Dashboard</a>
+        </div>
+
+        <div class="card">
+            <div class="upload-section">
+                <h2>Upload RFID Data File</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <p><strong>Click to browse</strong> or drag and drop your file here</p>
+                    <p>Supported formats: CSV, JSON, TXT</p>
+                </div>
+                <input type="file" id="fileInput" class="file-input" accept=".csv,.json,.txt">
+
+                <div class="selected-file" id="selectedFile">
+                    <strong>Selected file:</strong> <span id="fileName"></span>
+                </div>
+
+                <button class="btn" id="uploadBtn" disabled>Upload File</button>
+
+                <div class="alert" id="alert"></div>
+
+                <div class="format-info">
+                    <h4>Expected File Format</h4>
+                    <p><strong>CSV Format:</strong></p>
+                    <div class="code-block">tag_id,reader_id,location,timestamp,data
+RFID001,READER01,Warehouse A,2025-11-17T10:30:00,Item scanned
+RFID002,READER01,Warehouse A,2025-11-17T10:31:00,Item scanned</div>
+
+                    <p><strong>JSON Format:</strong></p>
+                    <div class="code-block">[
+  {
+    "tag_id": "RFID001",
+    "reader_id": "READER01",
+    "location": "Warehouse A",
+    "timestamp": "2025-11-17T10:30:00",
+    "data": "Item scanned"
+  }
+]</div>
+                    <ul>
+                        <li><strong>tag_id</strong> (required): Unique RFID tag identifier</li>
+                        <li><strong>reader_id</strong> (optional): RFID reader identifier</li>
+                        <li><strong>location</strong> (optional): Physical location of scan</li>
+                        <li><strong>timestamp</strong> (optional): Scan timestamp (ISO format)</li>
+                        <li><strong>data</strong> (optional): Additional metadata</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="api-section">
+                <h2>API Endpoints</h2>
+                <p>Upload data programmatically using our REST API</p>
+
+                <h3>Upload File</h3>
+                <div class="code-block">POST /api/upload
+Content-Type: multipart/form-data
+
+Form data:
+  file: [your CSV/JSON file]</div>
+
+                <h3>Add Single Scan</h3>
+                <div class="code-block">POST /api/scan
+Content-Type: application/json
+
+{
+  "tag_id": "RFID123456",
+  "reader_id": "READER001",
+  "location": "Warehouse A",
+  "timestamp": "2025-11-17T10:30:00",
+  "data": "Additional info"
+}</div>
+
+                <h3>Get Scans</h3>
+                <div class="code-block">GET /api/scans?limit=100&offset=0
+Optional parameters: tag_id, reader_id, location, start_date, end_date</div>
+
+                <h3>Get Statistics</h3>
+                <div class="code-block">GET /api/stats</div>
+
+                <h3>Example: Upload via cURL</h3>
+                <div class="code-block">curl -X POST http://your-server:5000/api/upload \
+  -F "file=@rfid_data.csv"
+
+curl -X POST http://your-server:5000/api/scan \
+  -H "Content-Type: application/json" \
+  -d '{"tag_id":"RFID001","location":"Warehouse A"}'</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const selectedFileDiv = document.getElementById('selectedFile');
+        const fileNameSpan = document.getElementById('fileName');
+        const alertDiv = document.getElementById('alert');
+
+        let selectedFile = null;
+
+        // Click to browse
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // File selection
+        fileInput.addEventListener('change', (e) => {
+            handleFileSelect(e.target.files[0]);
+        });
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            handleFileSelect(e.dataTransfer.files[0]);
+        });
+
+        function handleFileSelect(file) {
+            if (!file) return;
+
+            const allowedTypes = ['text/csv', 'application/json', 'text/plain'];
+            const allowedExtensions = ['.csv', '.json', '.txt'];
+
+            const fileExtension = '.' + file.name.split('.').pop().toLowerCase();
+
+            if (!allowedExtensions.includes(fileExtension)) {
+                showAlert('Please select a CSV, JSON, or TXT file', 'error');
+                return;
+            }
+
+            selectedFile = file;
+            fileNameSpan.textContent = file.name;
+            selectedFileDiv.classList.add('show');
+            uploadBtn.disabled = false;
+            hideAlert();
+        }
+
+        uploadBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+
+            uploadBtn.disabled = true;
+            uploadBtn.textContent = 'Uploading...';
+
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showAlert(`Success! Uploaded ${result.records_added} records`, 'success');
+                    resetForm();
+                } else {
+                    showAlert(`Error: ${result.error}`, 'error');
+                    uploadBtn.disabled = false;
+                    uploadBtn.textContent = 'Upload File';
+                }
+            } catch (error) {
+                showAlert(`Error: ${error.message}`, 'error');
+                uploadBtn.disabled = false;
+                uploadBtn.textContent = 'Upload File';
+            }
+        });
+
+        function showAlert(message, type) {
+            alertDiv.textContent = message;
+            alertDiv.className = `alert ${type} show`;
+        }
+
+        function hideAlert() {
+            alertDiv.className = 'alert';
+        }
+
+        function resetForm() {
+            selectedFile = null;
+            fileInput.value = '';
+            selectedFileDiv.classList.remove('show');
+            uploadBtn.disabled = true;
+            uploadBtn.textContent = 'Upload File';
+        }
+    </script>
+</body>
+</html>

@@ -1,5 +1,10 @@
 .streamlit/secrets.toml
 
+# RFID Dashboard specific
+rfid_data.db
+rfid_data.db-journal
+uploads/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
